@@ -21,7 +21,7 @@ Node 20+, pnpm, Python 3.13, [uv](https://docs.astral.sh/uv/), a Supabase projec
 2. **Web env.** Next reads env from `apps/web`, so create `apps/web/.env.local` with the two `NEXT_PUBLIC_*` lines from `.env.example` (defaults are the localhost URLs).
 3. **Install.** `pnpm install`, then `cd apps/api && uv sync` and `cd apps/agent && uv sync`.
 4. **Migrate and seed.** `make migrate && make seed` (idempotent; creates Elena Vance, CF-1001, and 31 interaction rules).
-5. **Run** three terminals: `make api`, `make agent`, `make web`. Open http://localhost:3000.
+5. **Run** all three with `make dev` (or separately in three terminals: `make api`, `make agent`, `make web`). Ctrl+C stops them all. Open http://localhost:3000.
 6. **Knowledge base.** Upload a protocol (e.g. an NSTEMI SOP, Markdown/text) on the *Knowledge* page. After first run with a working key, backfill note embeddings: `POST /api/knowledge/reindex-notes` (or edit and save a SOAP note).
 
 Never commit `.env`; it is gitignored.

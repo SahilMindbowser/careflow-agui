@@ -9,3 +9,6 @@ lint:; cd apps/api && uv run ruff check . && uv run mypy app; cd apps/agent && u
 seed:; cd apps/api && uv run python -m app.seed
 test:; cd apps/api && uv run pytest -q; cd apps/agent && uv run pytest -q
 replay:; cd apps/agent && uv run python scripts/replay_server.py
+
+.PHONY: dev
+dev:; $(MAKE) -j3 api agent web
